@@ -23,7 +23,7 @@ public class CarryOnTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientWorld().waitForChunksRender();
 			start = world.getServer().computeOnServer((server) -> player(server).blockPosition());
 			BlockPos oldPos = start.offset(0, 0, 2);
 			command(ctx, world, "gamemode survival @s");
