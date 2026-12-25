@@ -24,7 +24,7 @@ public class CarriedObject implements MocapStateAction
 	public CarriedObject(Reader reader)
 	{
 		CompoundTag tag;
-		try { tag = TagParser.parseCompoundFully(reader.readString()); }
+		try { tag = TagParser.parseTag(reader.readString()); }
 		catch (Exception e)
 		{
 			MocapCarryOn.LOGGER.warn("Failed to load carried object", e);

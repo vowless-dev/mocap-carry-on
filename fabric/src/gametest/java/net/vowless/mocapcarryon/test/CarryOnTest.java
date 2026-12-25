@@ -1,8 +1,8 @@
 package net.vowless.mocapcarryon.test;
 
-import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
-import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.vowless.mocapcarryon.test.harness.FabricClientGameTest;
+import net.vowless.mocapcarryon.test.harness.ClientGameTestContext;
+import net.vowless.mocapcarryon.test.harness.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,7 +23,7 @@ public class CarryOnTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			ctx.waitTicks(100);
 			start = world.getServer().computeOnServer((server) -> player(server).blockPosition());
 			BlockPos oldPos = start.offset(0, 0, 2);
 			command(ctx, world, "gamemode survival @s");
@@ -125,7 +125,7 @@ public class CarryOnTest implements FabricClientGameTest
 
 	private static void command(ClientGameTestContext ctx, TestSingleplayerContext world, String command)
 	{
-		world.getServer().runCommand("execute as @a[limit=1] at @s run " + command);
+		world.getServer().runOnServer((server) -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "execute as @a[limit=1] at @s run " + command));
 		ctx.waitTick();
 	}
 

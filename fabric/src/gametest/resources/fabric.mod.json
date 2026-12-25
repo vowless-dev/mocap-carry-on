@@ -6,6 +6,9 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"net.vowless.mocapcarryon.test.CarryOnTest"
+		],
+		"client": [
+			"net.vowless.mocapcarryon.test.harness.HarnessRunner"
 		]
 	}
 }
