@@ -2,7 +2,7 @@
 
 Makes blocks and mobs you carry with [Carry On](https://modrinth.com/mod/carry-on) show up in mocap recordings. With Mocap Plus older than 1.5.1, carried chests end up empty.
 
-Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
+Needs [Mocap Plus](https://modrinth.com/mod/mocap-plus). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
 
 ## Building
 
