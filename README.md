@@ -1,7 +1,11 @@
 # Mocap Plus - Carry On
 
-Makes [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod) (or [Motion Capture](https://modrinth.com/mod/motion-capture)) record blocks and mobs carried with [Carry On](https://modrinth.com/mod/carry-on), so actors carry them too.
+Lets you record picking stuff up with [Carry On](https://modrinth.com/mod/carry-on). Chests keep their items.
 
-Has to be installed on the server, together with both mods. Recordings made without it have to be recorded again.
+Needs Mocap Plus 1.5.1 for the chest items, everything else works on older versions too.
 
-Every Minecraft version has its own branch. To build it, put Mocap Plus and Carry On in `libs/fabric` and `libs/neoforge` and run `gradlew build`.
+Made for [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod), the original [Motion Capture](https://modrinth.com/mod/motion-capture) (1.4-alpha-10) should work too. Goes on the server, or just in your mods folder for singleplayer.
+
+## Building
+
+Put the Mocap Plus and Carry On jars in `libs/fabric` and `libs/neoforge` and run `gradlew build`. Each Minecraft version is on its own branch.
