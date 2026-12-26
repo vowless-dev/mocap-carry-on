@@ -34,7 +34,7 @@ public class CarryOnTest implements FabricClientGameTest
 				((Container)player(server).level().getBlockEntity(oldPos)).setItem(0, new ItemStack(Items.DIAMOND, 5));
 			});
 			look(ctx, world, 0.0, 25.0f);
-			ctx.waitTicks(20);
+			ctx.waitTicks(60); // clients need to receive the chest
 
 			command(ctx, world, "mocap recording start");
 			ctx.waitTicks(10);
@@ -78,22 +78,37 @@ public class CarryOnTest implements FabricClientGameTest
 		System.out.println("CO: test passed");
 	}
 
+	private static tschipp.carryon.common.carry.CarryOnData serverData(net.minecraft.client.Minecraft minecraft)
+	{
+		return CarryOnDataManager.getCarryData(player(minecraft.getSingleplayerServer()));
+	}
+
+	/** Packets may take longer on a slow computer. */
+	private static void waitForServer(ClientGameTestContext ctx, java.util.function.Predicate<tschipp.carryon.common.carry.CarryOnData> condition)
+	{
+		ctx.waitFor((minecraft) -> condition.test(serverData(minecraft)), 100);
+	}
+
 	/** Sneaking and right-clicking with empty hands. */
 	private static void use(ClientGameTestContext ctx)
 	{
+		// sneaking is used if it isn't bound
+		boolean separateKey = ctx.computeOnClient((minecraft) -> !tschipp.carryon.client.keybinds.CarryOnKeybinds.carryKey.isUnbound());
 		ctx.getInput().holdKey((options) -> options.keyShift);
-		ctx.getInput().holdKey((options) -> tschipp.carryon.client.keybinds.CarryOnKeybinds.carryKey); // the same key by default
+		if (separateKey) { ctx.getInput().holdKey((options) -> tschipp.carryon.client.keybinds.CarryOnKeybinds.carryKey); }
+		boolean carried = ctx.computeOnClient((minecraft) -> serverData(minecraft).isCarrying());
+		waitForServer(ctx, (data) -> data.isKeyPressed());
 		ctx.waitTicks(4);
 		ctx.getInput().pressKey((options) -> options.keyUse);
-		ctx.waitTicks(4);
+		waitForServer(ctx, (data) -> data.isCarrying() != carried);
 		ctx.getInput().releaseKey((options) -> options.keyShift);
-		ctx.getInput().releaseKey((options) -> tschipp.carryon.client.keybinds.CarryOnKeybinds.carryKey); // the same key by default
+		if (separateKey) { ctx.getInput().releaseKey((options) -> tschipp.carryon.client.keybinds.CarryOnKeybinds.carryKey); }
 		ctx.waitTicks(2);
 	}
 
 	private void look(ClientGameTestContext ctx, TestSingleplayerContext world, double z, float pitch)
 	{
-		command(ctx, world, String.format(java.util.Locale.ROOT, "tp @s %d.5 %d %.1f 0 %.1f", start.getX(), start.getY(), start.getZ() + 0.5 + z, pitch));
+		command(ctx, world, String.format(java.util.Locale.ROOT, "tp @s %.1f %d %.1f 0 %.1f", start.getX() + 0.5, start.getY(), start.getZ() + 0.5 + z, pitch));
 	}
 
 	private static String carried(TestSingleplayerContext world, boolean actor)
